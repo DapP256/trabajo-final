@@ -16,8 +16,7 @@ export default function MiPlanPage() {
           <h2 className="text-lg font-medium">Plan actual</h2>
           <p className="text-sm text-slate-600 mt-1">Profesional · Plan contratado</p>
           <div className="mt-4 flex items-center gap-4">
-            <div className="rounded-full bg-amber-50 text-amber-700 border border-amber-200 px-3 py-1 text-xs font-medium">Plan Profesional</div>
-            <div className="text-sm text-slate-700">Facturación mensual · ARS 14.900</div>
+              <div className="text-sm text-slate-700">Facturación mensual · ARS 14.900</div>
           </div>
         </div>
 
