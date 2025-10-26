@@ -3,6 +3,7 @@
 import React from "react";
 import useAuthContext from "@/app/contexts/auth/useAuthContext";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function Header() {
   const { user } = useAuthContext();
