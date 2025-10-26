@@ -1,59 +1,81 @@
 import { TFI_BACKEND_URL } from "../lib/settings/constants";
 import { User } from "../lib/types/user";
 
+type BackendUser = {
+  username: string;
+  email: string;
+  password: string;
+  role: "empleador" | "trabajador";
+  city?: string;
+  postal_code?: string;
+  phone_number?: string;
+};
+
+const users: BackendUser[] = [
+  {
+    username: "DAPerez Company",
+    email: "daperezp1@gmail.com",
+    password: "dani123456",
+    role: "empleador",
+    city: "CABA",
+    postal_code: "1000",
+    phone_number: "0000000000",
+  },
+  {
+    username: "Daniel Perez",
+    email: "daperezp11@gmail.com",
+    password: "dani123456",
+    role: "trabajador",
+    city: "CABA",
+    postal_code: "1000",
+    phone_number: "0000000000",
+  },
+];
+
 export const createUser = async (userData: User) => {
-  const response = await fetch(`${TFI_BACKEND_URL}/signup`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      username: userData.name,
-      password: userData.password,
-      company_name: userData.name,
-      phone_number: userData.telefono,
-      email: userData.email,
-      city: userData.ciudad,
-      postal_code: userData.cp,
-      role: userData.role,  
-    }), 
-  });
-
-  if (!response.ok) {
-    throw new Error("Failed to create user");
+  await new Promise((r) => setTimeout(r, 500));
+  const exists = users.find(u => u.email.toLowerCase() === userData.email.toLowerCase());
+  if (exists) {
+    throw new Error("Email already registered");
   }
-
-  return response.json();
+  const newUser: BackendUser = {
+    username: userData.name ?? userData.email,
+    email: userData.email,
+    password: userData.password ?? "",
+    role: (userData.role as "empleador" | "trabajador") ?? "trabajador",
+    city: userData.ciudad ?? "",
+    postal_code: userData.cp ?? "",
+    phone_number: userData.telefono ?? "",
+  };
+  users.push(newUser);
+  return {
+    username: newUser.username,
+    email: newUser.email,
+    role: newUser.role,
+    city: newUser.city,
+    postal_code: newUser.postal_code,
+    phone_number: newUser.phone_number,
+  };
 };
 
 export const loginUser = async (email: string, password: string) => {
-  const response = await fetch(`${TFI_BACKEND_URL}/login`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ email, password }),
-  });
-
-  if (!response.ok) {
-    throw new Error("Failed to login");
-  }
-
-  return response.json();
+  await new Promise((r) => setTimeout(r, 500));
+  const found = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === password);
+  if (!found) throw new Error("Failed to login");
+  return {
+    username: found.username,
+    email: found.email,
+    role: found.role,
+    city: found.city,
+    postal_code: found.postal_code,
+    phone_number: found.phone_number,
+  };
 };
 
 export const resetPassword = async (email: string, newPassword: string) => {
-  const response = await fetch(`${TFI_BACKEND_URL}/reset-password`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ email, new_password: newPassword }),
-  });
-
-  if (!response.ok) {
-    throw new Error("Failed to reset password");
-  }
-
-  return response.json();
+  await new Promise((r) => setTimeout(r, 500));
+  const found = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+  if (!found) throw new Error("Failed to reset password");
+  found.password = newPassword;
+  return { success: true };
 };
