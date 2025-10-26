@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import SideBar from "@/app/components/Sidebar";
 import NegociosDashboardView from "./components/dashboard";
 
 const NegociosPage = () => {
