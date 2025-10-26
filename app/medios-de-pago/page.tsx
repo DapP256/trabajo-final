@@ -248,6 +248,64 @@ export default function CuentaSettingsPage() {
 }
 
 // --- Tipos & helpers ---
+
+type CuentaItem = {
+  id: string;
+  metodo: Metodo;
+  titular?: string;
+  documento?: string;
+  emailContacto?: string;
+  banco?: string;
+  tipoCuenta?: TipoCuenta;
+  cbu?: string;
+  aliasCbu?: string;
+  aliasMp?: string;
+  cvuMp?: string;
+  emailMp?: string;
+  tarjetaNumero?: string;
+  tarjetaVencimiento?: string;
+  tarjetaCvv?: string;
+};
+
+function cryptoRandomId() {
+  // Fallback simple si crypto.randomUUID no está
+  // @ts-ignore
+  if (typeof crypto !== "undefined" && (crypto as any).randomUUID) return (crypto as any).randomUUID();
+  return "id-" + Math.random().toString(36).slice(2, 10);
+}
+
+function upsertItem(arr: CuentaItem[], item: CuentaItem): CuentaItem[] {
+  const i = arr.findIndex((x) => x.id === item.id);
+  if (i === -1) return [...arr, item];
+  const copy = arr.slice();
+  copy[i] = item;
+  return copy;
+}
+
+function removeItem(arr: CuentaItem[], id: string): CuentaItem[] {
+  return arr.filter((x) => x.id !== id);
+}
+
+function last4(v: string) {
+  const d = v.replace(/\D/g, "");
+  return d.slice(-4);
+}
+
+function maskIdentificador(it: CuentaItem): string {
+  if (it.metodo === "Transferencia bancaria") {
+    return it.aliasCbu || (it.cbu ? `CBU · •••• ${last4(it.cbu)}` : "—");
+  }
+  if (it.metodo === "Mercado Pago") {
+    return it.aliasMp || (it.cvuMp ? `CVU · •••• ${last4(it.cvuMp)}` : "—");
+  }
+  if (it.metodo === "Tarjeta de crédito") {
+    return it.tarjetaNumero ? `•••• ${last4(it.tarjetaNumero)}` : "—";
+  }
+  return "—";
+}
+
+
+// --- Tipos & helpers ---
 const METODOS = ["Transferencia bancaria", "Mercado Pago", "Tarjeta de crédito"] as const;
 const TIPOS_CUENTA = ["Caja de ahorro", "Cuenta corriente"] as const;
 
