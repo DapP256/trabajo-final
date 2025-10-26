@@ -1,11 +1,20 @@
 "use client";
 
+"use client";
+
 import React, { useState } from "react";
 import Header from "./Header";
 import SideBar from "./Sidebar";
+import { usePathname } from "next/navigation";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const pathname = usePathname();
+
+  // Hide header/sidebar on login page (root path)
+  if (pathname === "/") {
+    return <>{children}</>;
+  }
 
   return (
     <>
