@@ -1,15 +1,17 @@
 "use client";
 
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
 import useAuthContext from "@/app/contexts/auth/useAuthContext";
 import { useRouter } from "next/navigation";
 
-function SideBar() {
+type Props = {
+  open: boolean;
+  setOpen: (v: boolean) => void;
+};
+
+function SideBar({ open, setOpen }: Props) {
   const router = useRouter();
   const { handleLogout } = useAuthContext();
-  const [open, setOpen] = useState(false);
 
   const items: { label: string; path?: string; action?: () => void }[] = [
     { label: "Datos Personales", path: "/datos-personales" },
@@ -21,25 +23,16 @@ function SideBar() {
   ];
 
   const handleClick = (item: typeof items[number]) => {
-    if (item.action) return item.action();
+    if (item.action) {
+      item.action();
+    }
     if (item.path) router.push(item.path);
     setOpen(false);
   };
 
   return (
     <>
-      {/* Mobile toggle button */}
-      <button
-        aria-label="Open menu"
-        onClick={() => setOpen(true)}
-        className="lg:hidden fixed top-4 left-4 z-50 h-10 w-10 rounded-md bg-white border border-slate-200 shadow-sm grid place-items-center text-slate-700"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-
-      {/* Backdrop */}
+      {/* Backdrop for mobile */}
       <div
         className={`fixed inset-0 z-40 transition-opacity ${open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'} lg:hidden`}
         onClick={() => setOpen(false)}
@@ -47,7 +40,6 @@ function SideBar() {
         <div className="absolute inset-0 bg-black/30" />
       </div>
 
-      {/* Drawer */}
       <aside
         className={`fixed inset-y-0 left-0 z-50 w-64 transform bg-white border-r border-slate-100 p-4 flex flex-col transition-transform duration-200 ease-in-out
           ${open ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0 lg:static lg:block lg:w-64`}
