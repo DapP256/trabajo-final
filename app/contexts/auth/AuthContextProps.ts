@@ -8,4 +8,5 @@ export interface AuthContextProps {
     handleRegister?: (user: User) => Promise<void>;
     handleLogin?: (email: string, password: string) => Promise<void>;
     handleResetPassword?: (email: string, newPassword: string) => Promise<void>;
+    handleLogout?: () => void;
 }
