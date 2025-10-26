@@ -14,7 +14,7 @@ export default function Header() {
     <header className="fixed top-0 left-0 right-0 z-30 bg-white border-b border-emerald-100">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="h-9 w-9 rounded-full bg-emerald-600 text-white grid place-items-center font-bold">M</div>
+          <button onClick={() => router.push('/negocios')} aria-label="Abrir dashboard negocios" className="h-9 w-9 rounded-full bg-emerald-600 text-white grid place-items-center font-bold">M</button>
           <div>
             <div className="text-sm font-semibold text-slate-800">Dashboard · {user?.name ?? "Usuario"}</div>
             <div className="text-xs text-slate-500">Resumen operativo y financiero</div>
