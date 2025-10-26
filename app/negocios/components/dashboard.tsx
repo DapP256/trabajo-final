@@ -17,7 +17,7 @@ import React, { useMemo } from "react";
  * - TailwindCSS para estilos.
  */
 
-export default function NegociosDashboard() {
+export default function NegociosDashboardView() {
   // Mocks para la vista
   const mesActual = "Septiembre 2025";
   const totalPagado = 378000; // ARS
