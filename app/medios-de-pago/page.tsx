@@ -211,6 +211,30 @@ export default function CuentaSettingsPage() {
           <section className="bg-white/80 backdrop-blur-xl border border-emerald-100 rounded-2xl p-4 md:p-6 shadow-sm">
             <h2 className="text-base font-semibold text-gray-900 mb-4">Datos bancarios</h2>
 
+            {/* Saved methods list */}
+            {items.length > 0 && (
+              <div className="mb-4">
+                <h3 className="text-sm font-medium text-slate-700 mb-2">Métodos guardados</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                  {items.map((it) => (
+                    <div key={it.id} className="rounded-2xl border border-emerald-50 bg-white p-3 flex items-center justify-between">
+                      <div>
+                        <div className="text-sm font-medium text-slate-800">{it.metodo}</div>
+                        <div className="text-xs text-slate-500">{maskIdentificador(it)}</div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <button onClick={() => editItem(it.id)} className="text-sm text-emerald-700 hover:underline">Editar</button>
+                        <button onClick={() => deleteItem(it.id)} className="text-sm text-rose-600 hover:underline">Eliminar</button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="mb-4">
+                  <button onClick={clearForm} className="rounded-lg border px-3 py-1 text-sm">Nuevo método</button>
+                </div>
+              </div>
+            )}
+
             <div className="mb-4">
               <span className="text-sm text-gray-700">
                 Método de cobro <span className="text-rose-600">*</span>
@@ -513,7 +537,7 @@ function MethodCard({
           <div className="text-sm text-gray-600">{subtitle}</div>
         </div>
         <span className={`mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full border ${selected ? "bg-emerald-600 border-emerald-600 text-white" : "border-gray-300 text-transparent"}`}>
-          ✓
+          ��
         </span>
       </div>
     </button>
