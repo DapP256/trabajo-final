@@ -28,6 +28,18 @@ export default function CuentaSettingsPage() {
 
   const [form, setForm] = useState<CuentaForm>(initial);
 
+  // Saved payment methods
+  const [items, setItems] = useState<CuentaItem[]>(() => {
+    try {
+      if (typeof window === 'undefined') return [];
+      const raw = localStorage.getItem('cuentaItems');
+      return raw ? JSON.parse(raw) as CuentaItem[] : [];
+    } catch {
+      return [];
+    }
+  });
+  const [editingId, setEditingId] = useState<string | null>(null);
+
   function setField<K extends keyof CuentaForm>(k: K, v: CuentaForm[K]) {
     setForm((s) => ({ ...s, [k]: v }));
   }
@@ -35,10 +47,75 @@ export default function CuentaSettingsPage() {
   const errors = useMemo(() => validate(form), [form]);
   const isValid = useMemo(() => Object.values(errors).every((e) => !e), [errors]);
 
+  const persistItems = (next: CuentaItem[]) => {
+    setItems(next);
+    try {
+      localStorage.setItem('cuentaItems', JSON.stringify(next));
+    } catch {}
+  };
+
   const guardar = () => {
     if (!isValid) return;
-    console.info("[Cuenta] Guardado", form);
-    alert("Datos guardados");
+
+    const item: CuentaItem = {
+      id: editingId ?? cryptoRandomId(),
+      metodo: form.metodo,
+      titular: form.titular,
+      documento: form.documento,
+      emailContacto: form.emailContacto,
+      banco: form.banco,
+      tipoCuenta: form.tipoCuenta,
+      cbu: form.cbu,
+      aliasCbu: form.aliasCbu,
+      aliasMp: form.aliasMp,
+      cvuMp: form.cvuMp,
+      emailMp: form.emailMp,
+      tarjetaNumero: form.tarjetaNumero,
+      tarjetaVencimiento: form.tarjetaVencimiento,
+      tarjetaCvv: form.tarjetaCvv,
+    };
+
+    const next = upsertItem(items, item);
+    persistItems(next);
+    setEditingId(null);
+    alert("Método guardado");
+  };
+
+  const editItem = (id: string) => {
+    const it = items.find((x) => x.id === id);
+    if (!it) return;
+    setForm({
+      metodo: it.metodo,
+      titular: it.titular ?? "",
+      documento: it.documento ?? "",
+      emailContacto: it.emailContacto ?? "",
+      banco: it.banco ?? "",
+      tipoCuenta: it.tipoCuenta ?? "Caja de ahorro",
+      cbu: it.cbu ?? "",
+      aliasCbu: it.aliasCbu ?? "",
+      aliasMp: it.aliasMp ?? "",
+      cvuMp: it.cvuMp ?? "",
+      emailMp: it.emailMp ?? "",
+      tarjetaNumero: it.tarjetaNumero ?? "",
+      tarjetaVencimiento: it.tarjetaVencimiento ?? "",
+      tarjetaCvv: it.tarjetaCvv ?? "",
+    });
+    setEditingId(id);
+  };
+
+  const deleteItem = (id: string) => {
+    if (!confirm("Eliminar método de pago?")) return;
+    const next = removeItem(items, id);
+    persistItems(next);
+    if (editingId === id) {
+      setEditingId(null);
+      setForm(initial);
+    }
+  };
+
+  const clearForm = () => {
+    setEditingId(null);
+    setForm(initial);
   };
 
   useEffect(() => {
