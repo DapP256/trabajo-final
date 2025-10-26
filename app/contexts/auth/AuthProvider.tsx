@@ -83,15 +83,22 @@ const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     }
   };
 
+  const handleLogout = () => {
+    // Clear user state and redirect to login
+    setUser(null);
+    router.push('/');
+  };
+
   return (
-    <AuthContext.Provider value={{ 
-        user, 
-        error, 
-        loading, 
-        setError, 
-        handleRegister, 
-        handleLogin, 
-        handleResetPassword 
+    <AuthContext.Provider value={{
+        user,
+        error,
+        loading,
+        setError,
+        handleRegister,
+        handleLogin,
+        handleResetPassword,
+        handleLogout,
       }}>
       {children}
     </AuthContext.Provider>
