@@ -59,13 +59,6 @@ export default function NegociosDashboardView() {
       <header className="sticky top-0 z-10 bg-white border-b border-emerald-100">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            {/* Hamburger only on mobile - triggers sidebar */}
-            <button onClick={() => onToggleSidebar?.()} aria-label="Abrir menú" className="lg:hidden h-9 w-9 rounded-md bg-white border border-slate-200 grid place-items-center text-slate-700">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            </button>
-
             <div className="h-9 w-9 rounded-xl bg-emerald-600 text-white grid place-items-center font-bold">M</div>
             <div>
               <h1 className="text-xl font-semibold">Dashboard · {user?.name}</h1>
