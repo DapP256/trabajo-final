@@ -34,13 +34,13 @@ const users: BackendUser[] = [
 
 export const createUser = async (userData: User) => {
   await new Promise((r) => setTimeout(r, 500));
-  const exists = users.find(u => u.email.toLowerCase() === userData.email.toLowerCase());
+  const exists = users.find(u => u.email.trim().toLowerCase() === userData.email.trim().toLowerCase());
   if (exists) {
     throw new Error("Email already registered");
   }
   const newUser: BackendUser = {
     username: userData.name ?? userData.email,
-    email: userData.email,
+    email: userData.email.trim(),
     password: userData.password ?? "",
     role: (userData.role as "empleador" | "trabajador") ?? "trabajador",
     city: userData.ciudad ?? "",
@@ -60,7 +60,7 @@ export const createUser = async (userData: User) => {
 
 export const loginUser = async (email: string, password: string) => {
   await new Promise((r) => setTimeout(r, 500));
-  const found = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === password);
+  const found = users.find(u => u.email.trim().toLowerCase() === email.trim().toLowerCase() && u.password === password);
   if (!found) throw new Error("Failed to login");
   return {
     username: found.username,
@@ -74,7 +74,7 @@ export const loginUser = async (email: string, password: string) => {
 
 export const resetPassword = async (email: string, newPassword: string) => {
   await new Promise((r) => setTimeout(r, 500));
-  const found = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+  const found = users.find(u => u.email.trim().toLowerCase() === email.trim().toLowerCase());
   if (!found) throw new Error("Failed to reset password");
   found.password = newPassword;
   return { success: true };
