@@ -12,4 +12,5 @@ export const AuthContext = createContext<AuthContextProps>({
 		handleRegister: async () => {},
 		handleLogin: async () => {},
 		handleResetPassword: async () => {},
+		handleLogout: () => {},
 });

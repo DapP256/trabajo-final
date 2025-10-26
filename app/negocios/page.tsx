@@ -1,10 +1,17 @@
-import NegociosDashboard from "./components/dashboard";
+"use client";
+
+import React, { useState } from "react";
+import NegociosDashboardView from "./components/dashboard";
 
 const NegociosPage = () => {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   return (
-    <main>
-      <NegociosDashboard />
-    </main>
+    <div className="min-h-screen flex bg-slate-50">
+      <main className="flex-1">
+        <NegociosDashboardView />
+      </main>
+    </div>
   );
 }
 
