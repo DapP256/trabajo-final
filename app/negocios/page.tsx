@@ -8,7 +8,6 @@ const NegociosPage = () => {
 
   return (
     <div className="min-h-screen flex bg-slate-50">
-      <SideBar open={sidebarOpen} setOpen={setSidebarOpen} />
       <main className="flex-1">
         <NegociosDashboardView />
       </main>
