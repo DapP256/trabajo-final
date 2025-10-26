@@ -3,7 +3,7 @@
 import useAuthContext from "@/app/contexts/auth/useAuthContext";
 import React, { useMemo } from "react";
 
-export default function NegociosDashboardView({ onToggleSidebar }: { onToggleSidebar?: () => void }) {
+export default function NegociosDashboardView() {
   // Mocks para la vista
   const mesActual = "Septiembre 2025";
   const totalPagado = 378000; // ARS
